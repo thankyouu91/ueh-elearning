@@ -1,5 +1,7 @@
 # Kịch bản demo UEH Learning: lớp ESP Marketing (khoảng 20 phút)
 
+Demo trường VNU-USSH (English for Hospitality): xem [DEMO-USSH.md](DEMO-USSH.md).
+
 Lớp demo: **MKT-K50-ESP01**, học phần *English for Marketing Communication (ESP, CEFR B1–B1+)*, 30 sinh viên, 16 tuần. Demo đang ở **tuần 9** (tuần thi giữa kỳ). Mở trang đăng nhập và chọn tài khoản. Dữ liệu chỉ lưu trong trình duyệt; muốn làm lại từ đầu thì xoá dữ liệu trang (localStorage).
 
 Phương pháp: **genre-based** (chu trình dạy–học: xây nền kiến thức → phân tích văn bản mẫu → viết cùng nhau → tự viết) kết hợp **task-based** cho phần nói. Mỗi unit có đủ 4 kỹ năng: đọc, nghe, nói, viết, cộng từ vựng & ngữ pháp. Case xuyên suốt: công ty hư cấu **Green Leaf Tea (Trà Lá Xanh)**.
