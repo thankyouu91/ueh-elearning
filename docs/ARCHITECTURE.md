@@ -108,7 +108,7 @@ Lecturers start in a reduced interface (`isSimple(s, user)`: role `instructor` a
 
 ## Two schools on one platform (UEH and VNU-USSH)
 
-- `js/tenant.js` decides which school is shown: `localStorage.LMS_TENANT` (`ueh` default, `ussh`), set by the **UEH University / VNU-USSH** switch on the sign-in page and in the sidebar, or by opening the app with `?school=ussh`. The page reloads; each school keeps its own demo data (`BRAND.storageKey`).
+- `js/tenant.js` decides which school is shown: `localStorage.LMS_TENANT` (`ueh` default, `ussh`), set by the **UEH University / VNU-USSH** switch on the sign-in page, or by opening the app with `?school=ussh`. The page reloads; each school keeps its own demo data (`BRAND.storageKey`).
 - `js/config.js` holds one `BRAND` per school; `css/tokens.css` overrides the brand colours under `html[data-tenant="ussh"]` (USSH red with a navy accent).
 - `js/content/index.js` loads the school's content pack with a top-level dynamic import: `mkt-pack.js` (UEH, English for Marketing Communication, B1) or `hosp/index.js` (VNU-USSH, English for Hospitality, A1 → B2). Both export the same names: `UNITS, WEEKS, PHOTOS, LESSONS, EXTRA_EXERCISES, EXTRA_LIBRARY, Q, VOCAB, GRAMMAR, MIDTERM, FINAL, CASES, CASE_MCQ, CASE_AUDIO, CORE, LEVELS, ORG`.
 - `ORG` carries everything school-specific that the seed used to hardcode: internal ids, school / programme names, the five staff accounts, class code, e-mail domains, coursebooks, module and exam titles, photo folder. The seed files (`seed.js`, `seed-library.js`, `seed-workbook.js`, `seed-exams.js`) read it; views read `BRAND`.

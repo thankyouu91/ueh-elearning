@@ -1,6 +1,6 @@
 # VNU-USSH — English for Hospitality (ESP, CEFR A1 → B2)
 
-Second tenant of the platform: **VNU-USSH (VNU University of Social Sciences and Humanities, Hanoi — ussh.vnu.edu.vn), Faculty of Tourism Studies, Bachelor of Hotel Management**, class `HOS-K51-ESP01`. UEH (English for Marketing Communication) is unchanged; the sign-in screen and the sidebar have a button that switches between the two schools.
+Second tenant of the platform: **VNU-USSH (VNU University of Social Sciences and Humanities, Hanoi — ussh.vnu.edu.vn), Faculty of Tourism Studies, Bachelor of Hotel Management**, class `HOS-K51-ESP01`. UEH (English for Marketing Communication) is unchanged; the sign-in screen has a button that switches between the two schools.
 
 ESP rule: English is the goal, hospitality is the context. Items test reading, listening, speaking, writing, vocabulary and grammar. No calculation or hospitality-theory items (even in the menu-costing unit, the items test the *language* of prices and costs).
 

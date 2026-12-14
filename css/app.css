@@ -921,5 +921,3 @@ button.task { width: 100%; text-align: left; font: inherit; background: none; bo
 .school-switch button + button { border-left: 1px solid var(--border, #ccc); }
 .school-switch button.on { background: var(--brand); color: #fff; }
 .school-switch button:not(.on):hover { background: var(--brand-soft); color: var(--brand-ink); }
-.sidebar .school-switch { margin: 8px 12px; font-size: 12px; }
-.sidebar .school-switch button { padding: 4px 10px; font-size: 12px; }

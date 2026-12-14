@@ -10,7 +10,7 @@ import * as instructor from './views/instructor.js';
 import * as director from './views/director.js';
 import * as admin from './views/admin.js';
 import * as provost from './views/provost.js';
-import { loginView , schoolSwitch } from './views/login.js';
+import { loginView } from './views/login.js';
 import * as curriculum from './views/curriculum.js';
 import * as library from './views/library.js';
 import * as modules from './views/modules.js';
@@ -126,7 +126,6 @@ function shell(s, user, route, view) {
       <nav class="nav">
         ${nav.map(n => n.header ? `<div class="nav-label">${n.header}</div>` : n.more ? `<details class="nav-more" ${n.more.some(m => route.page === m.page || (m.also || []).includes(route.page)) ? 'open' : ''}><summary>${icon('ellipsis')}<span>More</span>${icon('chevron-down', 'ic-xs')}</summary>${n.more.map(navLink).join('')}</details>` : navLink(n)).join('')}
       </nav>
-      ${schoolSwitch()}
       ${user.role === 'instructor' ? `<button class="btn btn-ghost btn-sm nav-mode" data-action="toggle-simple">${icon(simple ? 'layout-grid' : 'square')} ${simple ? 'Full interface' : 'Simple interface'}</button>` : ''}
       <details class="sidebar-foot demo-tools" ${s.ui.demoOpen ? 'open' : ''}>
         <summary data-action="toggle-demo">${icon('flask-conical')}<span>Demo controls</span>${icon('chevron-up', 'ic-xs')}</summary>
