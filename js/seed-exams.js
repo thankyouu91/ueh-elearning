@@ -1,8 +1,7 @@
 // 4-skill exam papers (midterm and final): 55 auto-checked items (listening, reading, vocabulary & grammar) and
 // 5 lecturer-marked tasks (2 writing, 3 recorded speaking), 120 minutes. Papers live in js/content/mkt-midterm.js and
 // mkt-final.js; this file turns a paper into questions, exam tasks and demo attempts for students who have already sat it.
-import { MIDTERM } from './content/mkt-midterm.js';
-import { FINAL } from './content/mkt-final.js';
+import { MIDTERM, FINAL, ORG } from './content/index.js';
 
 export const PAPERS = [{ type: 'midterm', unitId: 'MID', paper: MIDTERM }, { type: 'final', unitId: 'FX', paper: FINAL }];
 
@@ -20,7 +19,7 @@ export function addExamPaper(st, { type, unitId, paper }, { rng, iso, at, CURREN
       const taskIds = p.tasks.map((t, i) => {
         const id = `EX-${a.id}-${p.id}${i + 1}`;
         st.exercises.push({ id, unitId, caseId, type: 'written', title: t.title, prompt: t.prompt, model: t.model, marking: t.marking,
-          words: t.words || 90, skill: p.id, level: 'B1', pack: 'ESP-MKT', source: 'ueh', ...(p.id === 'S' ? { speak: true, seconds: t.seconds || 60 } : {}) });
+          words: t.words || 90, skill: p.id, level: 'B1', pack: ORG.course.code, source: 'ueh', ...(p.id === 'S' ? { speak: true, seconds: t.seconds || 60 } : {}) });
         return id;
       });
       return { ...base, taskIds };
@@ -30,7 +29,7 @@ export function addExamPaper(st, { type, unitId, paper }, { rng, iso, at, CURREN
         const order = opts.map((o, k) => ({ o, k, s: r() })).sort((x, y) => x.s - y.s);
         const id = `${a.id}-${p.id}${++qn}`;
         st.questions.push({ id, unitId, stem, options: order.map(x => x.o), answerIndex: order.findIndex(x => x.k === 0), explanation,
-          competencyTag: 'Marketing', bloomLevel: BLOOM[p.id], points: 1, skill: p.id, examOnly: true });
+          competencyTag: ORG.subject.label, bloomLevel: BLOOM[p.id], points: 1, skill: p.id, examOnly: true });
         return id;
       }) }));
     return { ...base, groups };

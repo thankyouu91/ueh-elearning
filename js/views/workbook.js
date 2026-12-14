@@ -247,7 +247,7 @@ function skillBank(s, sec, secs, cur) {
     html: `<div class="page">${pageHead('4-skill bank', `Every workbook exercise in ${esc(sec.code)}'s programme, tagged by language skill and CEFR level. Filter to build a lesson or a course for a target group.`, sectionPicker(secs))}
       ${wbTabs('skills')}
       <div class="grid">
-        <div class="span-7">${card({ title: 'English for Marketing Communication (CEFR B1–B1+)', subtitle: `${packUnits.length} units, four skills plus vocabulary & grammar, ${pack.length} exercises`, body: `<p class="small muted">Each unit follows the genre-based cycle: a model text to read, a listening recording, a 1-minute speaking task recorded in the browser, a writing task in the same genre, and vocabulary & grammar practice. Reading, listening and language items are auto-checked; speaking and writing go to your marking queue.</p>
+        <div class="span-7">${card({ title: s.course.title, subtitle: `${packUnits.length} units, four skills plus vocabulary & grammar, ${pack.length} exercises`, body: `<p class="small muted">Each unit follows the genre-based cycle: a model text to read, a listening recording, a 1-minute speaking task recorded in the browser, a writing task in the same genre, and vocabulary & grammar practice. Reading, listening and language items are auto-checked; speaking and writing go to your marking queue.</p>
           <div class="row gap-2 wrap mt-3">${packUnits.map(uid => `<a class="btn btn-sm" href="#/instructor/workbook/${uid}">${uid}, ${esc(S.unitById(s, uid).title)}</a>`).join('')}</div>
           <button class="btn btn-primary btn-sm mt-3" data-action="wbl-filter-set" data-level="B1" data-skill="" data-unit="">${icon('filter')} Show the B1 pack</button>` })}</div>
         <div class="span-5">${card({ title: `Class ${esc(sec.code)}, four skills`, subtitle: 'Average score in released units', body: skillBars(S.skillProfile(s, sec.studentIds, S.releasedUnits(s, sec.id))) })}</div>
@@ -304,7 +304,7 @@ function openMarking(answerId) {
 /* ---------------- printable documents ---------------- */
 export function printView(s, kind, id, u) {
   const lecturer = new URLSearchParams(location.hash.split('?')[1] || '').get('ed') === 'lecturer' && u.role !== 'student';
-  const head = (title, sub) => `<header class="doc-head"><div class="doc-brand"><span class="l1">${esc(BRAND.shortName)}</span><span class="l2">UNIVERSITY</span></div><div><div class="doc-kicker">${esc(s.course.title)}, ${lecturer ? 'Lecturer edition' : 'Student edition'}</div><h1>${title}</h1><div class="doc-sub">${sub}</div></div></header>`;
+  const head = (title, sub) => `<header class="doc-head"><div class="doc-brand"><span class="l1">${esc(BRAND.shortName)}</span><span class="l2">${esc(BRAND.wordmark)}</span></div><div><div class="doc-kicker">${esc(s.course.title)}, ${lecturer ? 'Lecturer edition' : 'Student edition'}</div><h1>${title}</h1><div class="doc-sub">${sub}</div></div></header>`;
   const studentBox = lecturer ? '' : '<div class="doc-fields"><span>Name: ____________________________</span><span>Student ID: ______________</span><span>Class: __________</span></div>';
   const exHtml = (e, n) => {
     let body = '';

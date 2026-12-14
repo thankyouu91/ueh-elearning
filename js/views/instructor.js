@@ -1,3 +1,4 @@
+import { BRAND } from '../config.js';
 import * as S from '../selectors.js';
 import { dispatch } from '../events.js';
 import { getState } from '../store.js';
@@ -300,7 +301,7 @@ function lessonAids(s, l, editable, simple = false) {
 function sourceMix(l) {
   const total = S.lessonMinutes(l); if (!total) return '';
   const book = Math.round((l.blocks.filter(b => S.sourceOf(b) === 'book').reduce((t, b) => t + b.minutes, 0) / total) * 100);
-  return `, Coursebook ${book}%, UEH ${100 - book}%`;
+  return `, Coursebook ${book}%, ${BRAND.shortName} ${100 - book}%`;
 }
 function blockIcon(s, b) {
   if (b.type === 'resource') { const r = S.resourceById(s, b.resourceId); return RES_META[r?.type]?.icon || 'paperclip'; }

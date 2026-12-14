@@ -77,3 +77,21 @@
   --shadow-lg: 0 12px 32px rgba(0, 0, 0, .5);
   color-scheme: dark;
 }
+
+/* VNU-USSH (USSH Learning): USSH red with a navy accent. Picked by js/tenant.js (html[data-tenant]). */
+:root[data-tenant="ussh"] {
+  --brand: #a6192e;
+  --brand-hover: #861425;
+  --brand-soft: #f8e6e8;
+  --brand-ink: #7d1222;
+  --brand-2: #1d3f8f;
+  --brand-2-soft: #e6ecf7;
+}
+:root[data-tenant="ussh"][data-theme="dark"] {
+  --brand: #e2677a;
+  --brand-hover: #ea8696;
+  --brand-soft: #3a1a20;
+  --brand-ink: #f2b5bf;
+  --brand-2: #7fa2e8;
+  --brand-2-soft: #18233d;
+}

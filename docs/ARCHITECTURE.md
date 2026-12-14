@@ -105,3 +105,12 @@ Lecturers start in a reduced interface (`isSimple(s, user)`: role `instructor` a
 - **Prepare lessons / builder:** lessons still to teach first; a three-step strip; one "add" bar (Content page, Questions, Activity ▾, From the library ▾); each block row has View/Edit and an Options menu; quality, weak spots and history fold behind one line each.
 - **Marking:** one Start marking button over the folded gradebook. **Library:** three tabs (`SIMPLE_TABS`).
 - **Help:** `HELP[page]`, one sentence behind "What is this page for?". Larger type and controls come from `.app.simple` in `css/app.css`.
+
+## Two schools on one platform (UEH and VNU-USSH)
+
+- `js/tenant.js` decides which school is shown: `localStorage.LMS_TENANT` (`ueh` default, `ussh`), set by the **UEH University / VNU-USSH** switch on the sign-in page and in the sidebar, or by opening the app with `?school=ussh`. The page reloads; each school keeps its own demo data (`BRAND.storageKey`).
+- `js/config.js` holds one `BRAND` per school; `css/tokens.css` overrides the brand colours under `html[data-tenant="ussh"]` (USSH red with a navy accent).
+- `js/content/index.js` loads the school's content pack with a top-level dynamic import: `mkt-pack.js` (UEH, English for Marketing Communication, B1) or `hosp/index.js` (VNU-USSH, English for Hospitality, A1 → B2). Both export the same names: `UNITS, WEEKS, PHOTOS, LESSONS, EXTRA_EXERCISES, EXTRA_LIBRARY, Q, VOCAB, GRAMMAR, MIDTERM, FINAL, CASES, CASE_MCQ, CASE_AUDIO, CORE, LEVELS, ORG`.
+- `ORG` carries everything school-specific that the seed used to hardcode: internal ids, school / programme names, the five staff accounts, class code, e-mail domains, coursebooks, module and exam titles, photo folder. The seed files (`seed.js`, `seed-library.js`, `seed-workbook.js`, `seed-exams.js`) read it; views read `BRAND`.
+- Lesson plans may have a `homework` list: the seed adds a **Homework** page (`homework: true`) after the practice check, with the tasks and two auto-checked items. Hospitality items carry the CEFR level of their unit (`LEVELS`), and the recording time follows it (A1 45 s … B2 2 min).
+- Course spec for the hospitality pack: `docs/esp/hospitality-english-a1-b2.md`.

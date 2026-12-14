@@ -413,9 +413,9 @@ ul.tight { margin: 4px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.
 .doc { background: #e9eded; min-height: 100vh; padding: 24px 12px 48px; color: #13252b; }
 .doc-toolbar { max-width: 800px; margin: 0 auto 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .doc-page { background: #fff; max-width: 800px; margin: 0 auto 24px; padding: 48px 56px; box-shadow: 0 2px 12px rgba(0, 0, 0, .12); font-size: 13.5px; line-height: 1.55; }
-.doc-page h2 { font-size: 16px; margin: 22px 0 6px; border-bottom: 2px solid #03606a; padding-bottom: 4px; color: #03606a; }
+.doc-page h2 { font-size: 16px; margin: 22px 0 6px; border-bottom: 2px solid var(--brand); padding-bottom: 4px; color: var(--brand); }
 .doc-page h3 { font-size: 14px; margin: 14px 0 4px; }
-.doc-head { display: flex; gap: 18px; align-items: center; border-bottom: 3px solid #03606a; padding-bottom: 14px; margin-bottom: 14px; }
+.doc-head { display: flex; gap: 18px; align-items: center; border-bottom: 3px solid var(--brand); padding-bottom: 14px; margin-bottom: 14px; }
 .doc-head h1 { font-size: 20px; margin: 2px 0; }
 .doc-brand { display: flex; flex-direction: column; line-height: .9; font-weight: 800; }
 .doc-brand .l1 { color: #03606a; font-size: 30px; } .doc-brand .l2 { color: #d47033; font-size: 9px; letter-spacing: .2em; margin-top: 3px; }
@@ -824,7 +824,7 @@ button.opt { width: 100%; text-align: left; font: inherit; color: inherit; }
     radial-gradient(85% 65% at 100% 100%, rgba(212, 112, 51, .18), transparent 62%),
     repeating-linear-gradient(135deg, rgba(255, 255, 255, .032) 0 1px, transparent 1px 16px),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    #03606a;
+    var(--brand);
 }
 
 /* ---------- simple interface for lecturers: fewer choices, larger type ---------- */
@@ -914,3 +914,12 @@ button.task { width: 100%; text-align: left; font: inherit; background: none; bo
 .f-slot { border: 1.5px dashed var(--brand-2); color: var(--brand-2); font-style: italic; padding: 3px 10px; border-radius: 3px; }
 .f-sep { color: var(--text-3); font-weight: 700; padding: 0 2px; }
 .small .f-word, .small .f-slot { font-size: 12px; padding: 1px 7px; }
+:root[data-tenant="ussh"] .doc-brand .l1 { color: #a6192e; } :root[data-tenant="ussh"] .doc-brand .l2 { color: #1d3f8f; }
+/* School switch (UEH / VNU-USSH) on the sign-in page and in the sidebar */
+.school-switch { display: inline-flex; border: 1px solid var(--border, #ccc); border-radius: 4px; overflow: hidden; align-self: flex-start; }
+.school-switch button { border: 0; background: transparent; padding: 6px 14px; font: inherit; font-size: 13px; font-weight: 600; color: var(--text-2, #555); cursor: pointer; }
+.school-switch button + button { border-left: 1px solid var(--border, #ccc); }
+.school-switch button.on { background: var(--brand); color: #fff; }
+.school-switch button:not(.on):hover { background: var(--brand-soft); color: var(--brand-ink); }
+.sidebar .school-switch { margin: 8px 12px; font-size: 12px; }
+.sidebar .school-switch button { padding: 4px 10px; font-size: 12px; }

@@ -1,3 +1,4 @@
+import { BRAND } from './config.js';
 // Every number in the UI comes from here. Nothing is hardcoded in views.
 import { weekStart } from './seed.js';
 
@@ -576,7 +577,7 @@ export function workbookProgress(s, studentId, unitIds) {
 }
 /* ---------- four language skills ---------- */
 /** Where a piece of content comes from. Coursebook content is licensed and read-only; UEH content is written and approved in-house. */
-export const SOURCES = { book: ['Coursebook', 'book-marked'], ueh: ['UEH', 'landmark'] };
+export const SOURCES = { book: ['Coursebook', 'book-marked'], ueh: [BRAND.shortName, 'landmark'] };
 export const sourceOf = (x) => x.source || (x.bookId || x.extractId || x.type === 'material' ? 'book' : 'ueh');
 /** Per unit: what each source provides. Used to see where the coursebook leaves gaps for UEH material to fill. */
 export function sourceCoverage(s, unitIds) {
