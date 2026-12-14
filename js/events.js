@@ -1,3 +1,4 @@
+import { BRAND } from './config.js';
 // The single place where state changes. Every cross-role effect (notification, audit, toast) is produced here.
 import { getState, commit, newId } from './store.js';
 import * as S from './selectors.js';
@@ -325,7 +326,7 @@ const H = {
     const l = ownLesson(s, a, p.lessonId);
     if (l.status !== 'published') fail('Only published lessons can be presented live');
     s.liveSessions.forEach(x => { if (x.sectionId === l.sectionId) x.active = false; });
-    const pin = `UEH-${String(Math.floor(100 + Math.random() * 900))}`;
+    const pin = `${BRAND.shortName}-${String(Math.floor(100 + Math.random() * 900))}`;
     const startedAt = S.now(s);
     const x = { id: newId('LV'), lessonId: l.id, sectionId: l.sectionId, pin, startedBy: a.id, startedAt: startedAt.toISOString(), startedReal: Date.now(), expiresAt: new Date(startedAt.getTime() + (Number(p.hours) || 2) * 3600000).toISOString(), active: true, joined: [], slide: 0, answers: {} };
     s.liveSessions.push(x);

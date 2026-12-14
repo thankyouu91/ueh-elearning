@@ -1,3 +1,4 @@
+import { BRAND } from '../config.js';
 import * as S from '../selectors.js';
 import { dispatch } from '../events.js';
 import { esc, icon, badge, kpi, card, empty, pageHead, avatar, makeChart, cssVar } from '../ui.js';
@@ -13,9 +14,9 @@ export const NAV = [
 ];
 const ROLE_LABEL = { provost: 'Academic Affairs', director: 'Dean', instructor: 'Lecturer', student: 'Student', admin: 'Administrator' };
 const INTEGRATIONS = [
-  { key: 'lti', label: 'LTI 1.3', desc: 'Launch UEH Learning from the university LMS and pass back grades.' },
+  { key: 'lti', label: 'LTI 1.3', desc: `Launch ${BRAND.product} from the university LMS and pass back grades.` },
   { key: 'oneroster', label: 'OneRoster', desc: 'Nightly roster sync of students, staff and class sections.' },
-  { key: 'sso', label: 'UEH single sign-on', desc: 'Sign in with UEH accounts (SAML/OIDC).' },
+  { key: 'sso', label: `${BRAND.shortName} single sign-on`, desc: `Sign in with ${BRAND.shortName} accounts (SAML/OIDC).` },
 ];
 
 function activeUsers(s, days = 7) {
@@ -76,14 +77,14 @@ function licensing(s) {
       <div class="grid"><div class="span-4">${kpi({ label: 'Seats in use', value: `${used}<small> / ${s.license.seats}</small>`, sub: `${s.license.seats - used} available`, iconName: 'key-round' })}</div>
       <div class="span-4">${kpi({ label: 'Valid until', value: S.fmtDate(s.license.expiresAt, { day: 'numeric', month: 'short', year: 'numeric' }), sub: `${Math.round((new Date(s.license.expiresAt) - S.now(s)) / 86400000)} days remaining`, iconName: 'calendar' })}</div>
       <div class="span-4">${kpi({ label: 'Sections', value: String(s.sections.length), sub: s.sections.map(x => x.code).join(', '), iconName: 'school' })}</div></div>
-      ${card({ title: 'Coursebooks under this licence', subtitle: 'Licensed content is read-only and disappears for students when the licence ends. UEH material and student results stay.', flush: true, body: `<div class="table-wrap"><table class="table"><thead><tr><th>Coursebook</th><th>Units</th><th>File</th><th>Valid until</th></tr></thead><tbody>${s.library.books.map(b => `<tr><td><strong>${esc(b.title)}</strong></td><td class="small">${b.unitIds.join(', ')}</td><td class="small">${b.file ? 'PDF uploaded' : '<span class="faint">Not uploaded</span>'}</td><td class="small">${S.fmtDate(s.license.expiresAt, { day: 'numeric', month: 'short', year: 'numeric' })}</td></tr>`).join('')}</tbody></table></div>` })}</div>`,
+      ${card({ title: 'Coursebooks under this licence', subtitle: `Licensed content is read-only and disappears for students when the licence ends. ${BRAND.shortName} material and student results stay.`, flush: true, body: `<div class="table-wrap"><table class="table"><thead><tr><th>Coursebook</th><th>Units</th><th>File</th><th>Valid until</th></tr></thead><tbody>${s.library.books.map(b => `<tr><td><strong>${esc(b.title)}</strong></td><td class="small">${b.unitIds.join(', ')}</td><td class="small">${b.file ? 'PDF uploaded' : '<span class="faint">Not uploaded</span>'}</td><td class="small">${S.fmtDate(s.license.expiresAt, { day: 'numeric', month: 'short', year: 'numeric' })}</td></tr>`).join('')}</tbody></table></div>` })}</div>`,
   };
 }
 
 function integrations(s) {
   return {
     title: 'Integrations',
-    html: `<div class="page">${pageHead('Integrations', 'Connections to UEH systems')}
+    html: `<div class="page">${pageHead('Integrations', `Connections to ${BRAND.shortName} systems`)}
       <div class="note note-warn">${icon('flask-conical')}<div>These connectors are <strong>simulated</strong> in the demo — a sync only writes an audit entry. Real endpoints are configured during deployment.</div></div>
       <div class="grid">${INTEGRATIONS.map(i => {
         const st = s.integrations?.[i.key];

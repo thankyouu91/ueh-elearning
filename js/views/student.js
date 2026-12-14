@@ -1,3 +1,4 @@
+import { BRAND } from '../config.js';
 import * as S from '../selectors.js';
 import { dispatch } from '../events.js';
 import { getState } from '../store.js';
@@ -436,7 +437,7 @@ function live(s, _id, me) {
       ${joined ? `<div class="live-stage"><span class="badge b-danger">${icon('radio')} Live</span><h2>${esc(l.title)}</h2><p style="color:#9fb2b7">Follow the slides on the classroom screen. Use reactions to respond.</p>${checks}
           <div class="row gap-2"><button class="btn" data-action="react" data-r="👏 Clap">👏</button><button class="btn" data-action="react" data-r="✋ Question">✋ Question</button><button class="btn" data-action="react" data-r="👍 Understood">👍 Understood</button></div>
           <div class="reactions" id="reactions"></div></div>`
-        : card({ title: 'Join with PIN', subtitle: 'Your instructor shares the PIN in class (it is also in your notifications).', body: `<form class="row gap-2 wrap" data-submit="live-join"><input class="input" name="pin" placeholder="UEH-123" style="max-width:220px" autocomplete="off" required><button class="btn btn-primary">${icon('log-in')} Join</button></form>` })}
+        : card({ title: 'Join with PIN', subtitle: 'Your instructor shares the PIN in class (it is also in your notifications).', body: `<form class="row gap-2 wrap" data-submit="live-join"><input class="input" name="pin" placeholder="${BRAND.shortName}-123" style="max-width:220px" autocomplete="off" required><button class="btn btn-primary">${icon('log-in')} Join</button></form>` })}
     </div>`,
   };
 }

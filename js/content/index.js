@@ -1,15 +1,9 @@
-// ESP class content: English for Marketing Communication (B1–B1+). Unit list in mkt-units.js; items, question bank,
-// vocabulary, grammar and library resources in mkt-a…d.js (one file per block of four weeks).
-import * as a from './mkt-a.js';
-import * as b from './mkt-b.js';
-import * as c from './mkt-c.js';
-import * as d from './mkt-d.js';
-export { UNITS, WEEKS, PHOTOS } from './mkt-units.js';
-export { LESSONS } from './mkt-lessons.js';
+// The content pack of the school being shown (js/tenant.js): UEH runs English for Marketing Communication,
+// VNU-USSH runs English for Hospitality (js/content/hosp/). Both packs export the same names.
+import { TENANT } from '../tenant.js';
 
-const parts = [a, b, c, d];
-export const EXTRA_EXERCISES = parts.flatMap(p => p.EXTRA);
-export const EXTRA_LIBRARY = parts.flatMap(p => p.LIB);
-export const Q = parts.flatMap(p => p.Q);
-export const VOCAB = parts.flatMap(p => p.VOCAB);
-export const GRAMMAR = parts.flatMap(p => p.GRAMMAR);
+const pack = TENANT === 'ussh' ? await import('./hosp/index.js') : await import('./mkt-pack.js');
+export const {
+  UNITS, WEEKS, PHOTOS, LESSONS, EXTRA_EXERCISES, EXTRA_LIBRARY, Q, VOCAB, GRAMMAR,
+  MIDTERM, FINAL, CASES, CASE_MCQ, CASE_AUDIO, CORE, LEVELS, ORG,
+} = pack;

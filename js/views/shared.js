@@ -1,11 +1,12 @@
 // Components shared by every role. Same data, role-specific actions.
 import * as S from '../selectors.js';
 import { BRAND } from '../config.js';
+import { TENANT } from '../tenant.js';
 import { esc, icon, avatar, badge, empty, scoreText, TYPE_META, ASSESS_META, makeChart, cssVar } from '../ui.js';
 
 export function logoMark(big = false) {
   if (BRAND.logoSrc) return `<img class="brand-mark" src="${esc(BRAND.logoSrc)}" alt="${esc(BRAND.institution)}" ${big ? 'style="height:72px"' : ''}>`;
-  return `<span class="logo-text" aria-label="${esc(BRAND.institution)}"><span class="l1">${esc(BRAND.shortName)}</span><span class="l2">UNIVERSITY</span></span>`;
+  return `<span class="logo-text" aria-label="${esc(BRAND.institution)}"><span class="l1">${esc(BRAND.shortName)}</span><span class="l2">${esc(BRAND.wordmark)}</span></span>`;
 }
 
 /* ---------- first-steps card for newcomers ---------- */
@@ -158,7 +159,7 @@ export function atRiskList(s, sections, link, base = null) {
 
 /* ---------- charts ---------- */
 export function radarChart(canvasId, datasets) {
-  const tags = ['Economics', 'Accounting', 'Finance', 'Management', 'Marketing'];
+  const tags = ['Economics', 'Accounting', 'Finance', 'Management', TENANT === 'ussh' ? 'Hospitality' : 'Marketing'];
   const colors = [cssVar('--brand'), cssVar('--brand-2'), cssVar('--text-3')];
   makeChart(canvasId, {
     type: 'radar',
@@ -166,4 +167,4 @@ export function radarChart(canvasId, datasets) {
     options: { maintainAspectRatio: false, plugins: { legend: { display: datasets.length > 1, position: 'bottom', labels: { boxWidth: 10, boxHeight: 10 } } }, scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, backdropColor: 'transparent', color: cssVar('--text-3') }, grid: { color: cssVar('--border') }, angleLines: { color: cssVar('--border') }, pointLabels: { color: cssVar('--text-2'), font: { size: 12 } } } } },
   });
 }
-export const BENCHMARK = { Economics: 70, Accounting: 70, Finance: 70, Management: 70, Marketing: 70 };
+export const BENCHMARK = { Economics: 70, Accounting: 70, Finance: 70, Management: 70, Marketing: 70, Hospitality: 70 };

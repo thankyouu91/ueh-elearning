@@ -129,6 +129,7 @@ const VI = {
 };
 
 const PATTERNS = [
+  [/^This is a demo environment\. Choose an account to continue — single sign-on with (\S+) accounts will replace this screen\.$/, 'Đây là bản demo. Hãy chọn một tài khoản để vào — sau này sẽ đăng nhập bằng tài khoản $1.'],
   [/^Week (\d+)\/(\d+)$/, 'Tuần $1/$2'], [/^Week (\d+)$/, 'Tuần $1'], [/^Week (\d+), now$/, 'Tuần $1, hiện tại'], [/^Week (\d+) of (\d+)$/, 'Tuần $1/$2'],
   [/^AY (\S+), Term (\d+)$/, 'Năm học $1, Học kỳ $2'], [/^(\d+) min$/, '$1 phút'], [/^(\d+) min ago$/, '$1 phút trước'], [/^(\d+) h ago$/, '$1 giờ trước'],
   [/^(\d+) d ago$/, '$1 ngày trước'], [/^just now$/, 'vừa xong'], [/^Hello, (.+)$/, 'Xin chào, $1'], [/^Good morning, (.+)$/, 'Chào buổi sáng, $1'],

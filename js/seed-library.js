@@ -1,23 +1,18 @@
 // Library, lesson bank, modules and exam-studio seed data.
 // Licensed ESP coursebooks: staff upload the PDF; the platform stores page references, never retyped content.
 
-// [id, title, subject, suggested units, description]
-const BOOKS = [
-  ['BK-MCOM', 'Marketing Communication', 'MKT', ['MK1', 'MK2', 'MK3', 'MK4', 'MK5'], 'Stakeholders, multicultural communication, ethics and the marketing mix. Licensed coursebook: PDF and page references only.'],
-  ['BK-BCOM', 'Business Communication for Marketing', 'MKT', ['MK6', 'MK7', 'MK8', 'MK9', 'MK10'], 'Briefings, proposals, presentations, business letters and digital communication. Licensed coursebook: PDF and page references only.'],
-  ['BK-ADV', 'Advertising & Promotions', 'MKT', ['MK4', 'MK10', 'PJ2'], 'Advertising messages, press releases and campaign evaluation.'],
-];
+// Coursebooks of the school's pack: ORG.books = [id, title, subject, suggested units, description]
 
 // [id, type, unitId, title, minutes, body]
 // Classroom resources come from the ESP content files (js/content/mkt-*.js, LIB).
 const RESOURCES = [];
 
-import { EXTRA_LIBRARY } from './content/index.js';
+import { EXTRA_LIBRARY, ORG, CORE, CASES } from './content/index.js';
 
 export function addLibrarySeed(st, { blocksForUnit, at, iso, CURRENT_WEEK }) {
   st.library = {
-    collection: 'UEH Business & Economics collection',
-    books: BOOKS.map(([id, title, subject, unitIds, description]) => ({ id, title, subject, unitIds, description, file: null, addedBy: 'A1', addedAt: iso(new Date('2026-08-20T09:00:00')) })),
+    collection: ORG.collection,
+    books: ORG.books.map(([id, title, subject, unitIds, description]) => ({ id, title, subject, unitIds, description, file: null, addedBy: 'A1', addedAt: iso(new Date('2026-08-20T09:00:00')) })),
     extracts: [],
   };
   st.resources = [...RESOURCES, ...EXTRA_LIBRARY].map(([id, type, unitId, title, minutes, body]) => ({ id, type, unitId, title, minutes, body, file: null, createdBy: type === 'practical' ? 'I3' : 'D3', createdAt: iso(new Date('2026-08-25T09:00:00')) }));
@@ -34,17 +29,19 @@ export function addLibrarySeed(st, { blocksForUnit, at, iso, CURRENT_WEEK }) {
     return l;
   };
   const resBlock = (rid, extra = false) => { const r = st.resources.find(x => x.id === rid); return { id: `RB-${rid}-${Math.random().toString(36).slice(2, 6)}`, type: 'resource', resourceId: rid, title: r.title, minutes: r.minutes, extra }; };
-  // Lesson bank of the ESP Marketing lecturers (PJ2 deliberately missing so the planner shows a gap)
-  ['MK1', 'MK2', 'MK3', 'MK4', 'MK5', 'RV1', 'MK6', 'MK7', 'MID', 'MK8', 'MK9', 'MK10', 'PJ1'].forEach(u => tpl(u, 'I3'));
+  // Lesson bank of the ESP lecturers (PJ2 deliberately missing so the planner shows a gap)
+  const [U1, U2, U3, U4, U5, U6, U7, U8, U9, U10] = CORE;
+  [U1, U2, U3, U4, U5, 'RV1', U6, U7, 'MID', U8, U9, U10, 'PJ1'].forEach(u => tpl(u, 'I3'));
   ['RV2', 'FX'].forEach(u => tpl(u, 'I2'));
 
-  /* module (học phần) being planned by the Marketing lecturer */
-  const mkt = st.programs.find(p => p.id === 'P-MKT');
+  /* module (học phần) being planned by the lecturer */
+  const PRG = ORG.ids.program, SEC = ORG.ids.section;
+  const mkt = st.programs.find(p => p.id === PRG);
   const cur = mkt.versions[0].unitIds;
   const bankFor = (unitId) => st.lessons.find(l => l.status === 'template' && l.unitId === unitId);
-  const extrasByWeek = { 8: ['R-C3'], 12: ['R-C6'] };
+  const extrasByWeek = { 8: [CASES[0].id], 12: [CASES[1].id] };
   st.modules = [{
-    id: 'MOD-1', title: 'English for Marketing Communication, Term 1', programId: 'P-MKT', versionId: mkt.versions[0].id, ownerId: 'I3',
+    id: 'MOD-1', title: ORG.moduleTitle, programId: PRG, versionId: mkt.versions[0].id, ownerId: 'I3',
     weeks: cur.map((u, i) => ({ week: i + 1, lessonId: bankFor(u)?.id || null, extras: extrasByWeek[i + 1] || [] })),
     sectionIds: [], status: 'draft', note: null, updatedAt: iso(at(CURRENT_WEEK - 1, 4, 16)),
     history: [{ at: iso(at(CURRENT_WEEK - 3, 1, 9)), by: 'I3', action: 'Created module plan' }],
@@ -53,17 +50,17 @@ export function addLibrarySeed(st, { blocksForUnit, at, iso, CURRENT_WEEK }) {
   /* exam studio */
   const qFor = (unitIds, n) => unitIds.flatMap(u => st.questions.filter(q => q.unitId === u).slice(0, n));
   const item = (q, by) => ({ questionId: q.id, addedBy: by, addedAt: iso(at(CURRENT_WEEK - 1, 2, 10)), points: 1 });
-  const mktQs = qFor(['MK6', 'MK7', 'MK8', 'MK9'], 2);
-  const revQs = qFor(['MK1', 'MK2', 'MK3', 'MK4', 'MK5'], 1);
+  const mktQs = qFor([U6, U7, U8, U9], 2);
+  const revQs = qFor([U1, U2, U3, U4, U5], 1);
   st.exams = [
     {
-      id: 'EX-1', title: 'Final Examination (resit paper)', type: 'final', programId: 'P-MKT', sectionIds: ['S-MKT1'],
+      id: 'EX-1', title: 'Final Examination (resit paper)', type: 'final', programId: PRG, sectionIds: [SEC],
       ownerId: 'D3', coEditors: [{ userId: 'I3', signedOff: false, invitedAt: iso(at(CURRENT_WEEK - 2, 1, 9)) }, { userId: 'I2', signedOff: false, invitedAt: iso(at(CURRENT_WEEK - 2, 1, 9)) }],
       durationMin: 45, status: 'draft',
       targets: { total: 16, subjects: { MKT: 16 }, bloom: { Remember: 5, Understand: 5, Apply: 4, Analyze: 2 } },
       parts: [
         { id: 'PA', title: 'Part A, Units 6–9', instructions: 'Choose the best answer.', items: mktQs.map((q, i) => item(q, i % 2 ? 'I3' : 'D3')) },
-        { id: 'PB', title: 'Part B, Units 1–2', instructions: 'Choose the best answer.', items: qFor(['MK1', 'MK2'], 1).map(q => item(q, 'I2')) },
+        { id: 'PB', title: 'Part B, Units 1–2', instructions: 'Choose the best answer.', items: qFor([U1, U2], 1).map(q => item(q, 'I2')) },
       ],
       comments: [
         { id: 'CM1', userId: 'I3', at: iso(at(CURRENT_WEEK - 1, 2, 11)), text: 'Added two questions each for Units 6–9. Still need Unit 10 and the review units.' },
@@ -72,10 +69,10 @@ export function addLibrarySeed(st, { blocksForUnit, at, iso, CURRENT_WEEK }) {
       ],
       versions: [{ id: 'V1', at: iso(at(CURRENT_WEEK - 1, 3, 16)), by: 'D3', label: 'First draft', parts: null }],
       lastEdit: { by: 'D3', at: iso(at(CURRENT_WEEK - 1, 3, 15)) }, assessmentId: null,
-      history: [{ at: iso(at(CURRENT_WEEK - 2, 1, 9)), by: 'D3', action: 'Created exam and invited Michael Nguyen, Nguyen Thi Mai' }],
+      history: [{ at: iso(at(CURRENT_WEEK - 2, 1, 9)), by: 'D3', action: `Created exam and invited ${ORG.people.I3[0]}, ${ORG.people.I2[0]}` }],
     },
     {
-      id: 'EX-2', title: 'Progress Test, Units 1–5', type: 'unit_test', programId: 'P-MKT', sectionIds: ['S-MKT1'],
+      id: 'EX-2', title: 'Progress Test, Units 1–5', type: 'unit_test', programId: PRG, sectionIds: [SEC],
       ownerId: 'D3', coEditors: [{ userId: 'I3', signedOff: true, invitedAt: iso(at(CURRENT_WEEK - 2, 2, 9)) }],
       durationMin: 20, status: 'review',
       targets: { total: 5, subjects: { MKT: 5 }, bloom: { Remember: 2, Understand: 2, Apply: 1, Analyze: 0 } },
@@ -109,5 +106,5 @@ export function addLibrarySeed(st, { blocksForUnit, at, iso, CURRENT_WEEK }) {
       history: [{ at: iso(at(CURRENT_WEEK - 3, 1, 9)), by: owner, action: 'Created exam' }, { at: iso(at(CURRENT_WEEK - 2, 2, 9)), by: owner, action: 'Sent for review' }, { at: t, by: co, action: 'Signed off' }, { at: t, by: owner, action: `Locked (${qs.length} questions)` }],
     });
   };
-  fullPaper('EX-3', 'P-MKT', 'D3', 'I3', 'Final Examination, English for Marketing Communication');
+  fullPaper('EX-3', PRG, 'D3', 'I3', ORG.finalTitle);
 }

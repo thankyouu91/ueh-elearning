@@ -1,4 +1,5 @@
 import { BRAND } from '../config.js';
+import { TENANT, TENANTS } from '../tenant.js';
 import { esc, icon, avatar } from '../ui.js';
 import { logoMark } from './shared.js';
 import * as S from '../selectors.js';
@@ -26,6 +27,11 @@ function showcase() {
   </div>`;
 }
 
+/** School switch: each school has its own platform, content and demo data. */
+export function schoolSwitch() {
+  return `<div class="school-switch" role="group" aria-label="School">${Object.entries(TENANTS).map(([k, t]) => `<button class="${k === TENANT ? 'on' : ''}" data-action="switch-tenant" data-t="${k}" aria-pressed="${k === TENANT}">${esc(t.label)}</button>`).join('')}</div>`;
+}
+
 export function loginView(s) {
   const groups = [
     ['University leadership', s.users.filter(u => u.role === 'provost')],
@@ -46,7 +52,8 @@ export function loginView(s) {
     </aside>
     <main class="login-main">
       <div class="login-box">
-        <div><h2>Sign in</h2><p class="muted mt-2">This is a demo environment. Choose an account to continue — single sign-on with UEH accounts will replace this screen.</p></div>
+        ${schoolSwitch()}
+        <div><h2>Sign in</h2><p class="muted mt-2">This is a demo environment. Choose an account to continue — single sign-on with ${esc(BRAND.shortName)} accounts will replace this screen.</p></div>
         ${groups.map(([label, users]) => `<div class="stack gap-2"><div class="small muted" style="font-weight:600">${label}</div>
           ${users.map(u => `<button class="account" data-action="sign-in" data-id="${u.id}">${avatar(u)}<div class="grow"><div style="font-weight:600">${esc(u.name)}</div><div class="small muted">${esc(u.title)}${u.sectionId ? '' : ''}</div></div>${icon('arrow-right')}</button>`).join('')}</div>`).join('')}
         <p class="small faint">Demo week ${s.clock.week} of ${s.term.weeks}. Data is stored only in this browser.</p>

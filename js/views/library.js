@@ -1,3 +1,4 @@
+import { BRAND } from '../config.js';
 // Library (books, extracts, case studies, activities, worksheets, practicals) and the book reader used for research.
 import * as S from '../selectors.js';
 import { dispatch } from '../events.js';
@@ -29,7 +30,7 @@ const srcChip = (k) => `<span class="chip src-${k}">${icon(S.SOURCES[k][1])} ${S
 function sourcesCard(s) {
   const units = [...new Set(s.programs.flatMap(p => S.activeVersion(p).unitIds))].filter(u => !ui.subject || S.unitById(s, u).subject === ui.subject);
   const rows = S.sourceCoverage(s, units);
-  return `<details class="aid"><summary>${icon('git-compare')} Content sources by unit, coursebook and UEH</summary>${card({ subtitle: 'The UEH syllabus is the backbone. Coursebooks are licensed and read-only; UEH material is written by lecturers and approved by the Dean.', flush: true, body: `<div class="table-wrap"><table class="table"><thead><tr><th>Unit</th><th>${srcChip('book')}</th><th>${srcChip('ueh')}</th><th>Skills still missing</th></tr></thead><tbody>
+  return `<details class="aid"><summary>${icon('git-compare')} Content sources by unit, coursebook and ${BRAND.shortName}</summary>${card({ subtitle: `The ${BRAND.shortName} syllabus is the backbone. Coursebooks are licensed and read-only; ${BRAND.shortName} material is written by lecturers and approved by the Dean.`, flush: true, body: `<div class="table-wrap"><table class="table"><thead><tr><th>Unit</th><th>${srcChip('book')}</th><th>${srcChip('ueh')}</th><th>Skills still missing</th></tr></thead><tbody>
     ${rows.map(r => `<tr><td><div class="row gap-2">${subjectChip(s, r.unit.subject)}<span><strong>${r.unit.id}</strong> ${esc(r.unit.title)}</span></div></td>
       <td class="small">${r.books.length ? `${r.books.map(b => esc(b.title)).join(', ')}<div class="faint">${r.extracts} page extracts</div>` : '<span class="t-warn">No coursebook mapped</span>'}</td>
       <td class="small">${r.exercises} exercises<div class="faint">${r.resources} library items</div></td>
